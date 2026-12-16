@@ -1,36 +1,56 @@
-
 #ifndef AVLTREE_H
 #define AVLTREE_H
 
-struct Node {
+struct AVLNode
+{
     int id;
+    int slot;
     int height;
-    Node* left;
-    Node* right;
-
-    Node(int value);
+    AVLNode* left;
+    AVLNode* right;
 };
 
-class AVLTree {
+class AVLTree
+{
 private:
-    Node* root;
+    AVLNode* root;
+    int count;
 
-    int getHeight(Node* node);
-    int getBalance(Node* node);
-    int max(int a, int b);
+    AVLTree(const AVLTree& other);
+    AVLTree& operator=(const AVLTree& other);
 
-    Node* rightRotate(Node* y);
-    Node* leftRotate(Node* x);
+    int maxOf(int a, int b) const;
+    int height(AVLNode* node) const;
+    int balanceFactor(AVLNode* node) const;
+    void updateHeight(AVLNode* node);
 
-    Node* insertNode(Node* node, int id);
+    AVLNode* rotateLL(AVLNode* z);
+    AVLNode* rotateRR(AVLNode* z);
+    AVLNode* rotateLR(AVLNode* z);
+    AVLNode* rotateRL(AVLNode* z);
+    AVLNode* balance(AVLNode* node);
 
-    void inorder(Node* node);
+    AVLNode* insertNode(AVLNode* node, int id, int slot, bool& inserted);
+    AVLNode* deleteNode(AVLNode* node, int id, bool& deleted);
+    AVLNode* minNode(AVLNode* node) const;
+    void collectInorder(AVLNode* node, int ids[], int slots[], int& position) const;
+    void printSideways(AVLNode* node, int level) const;
+    void destroy(AVLNode* node);
 
 public:
     AVLTree();
+    ~AVLTree();
 
-    void insert(int id);
-    void display();
+    bool insert(int id, int slot);
+    bool remove(int id);
+    int search(int id) const;
+    int getInorder(int ids[], int slots[]) const;
+    void displayStructure() const;
+    void clear();
+
+    int getHeight() const;
+    int getCount() const;
+    bool isEmpty() const;
 };
 
 #endif
