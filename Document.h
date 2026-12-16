@@ -1,28 +1,23 @@
-
 #ifndef DOCUMENT_H
 #define DOCUMENT_H
 
-class Document {
-private:
-    int id;
-    char title[100];
-    char content[1000];
+#include <string>
+using namespace std;
 
+const int MAX_DOCS = 100;
+
+class Document
+{
 public:
+    int id;
+    string title;
+    string content;
+    bool active;
+
     Document();
-
-    Document(int documentID, const char documentTitle[],
-             const char documentContent[]);
-
-    void setID(int documentID);
-    void setTitle(const char documentTitle[]);
-    void setContent(const char documentContent[]);
-
-    int getID();
-    char* getTitle();
-    char* getContent();
-
-    void display();
+    void set(int newId, const string& newTitle, const string& newContent);
+    void clear();
+    void display() const;
 };
 
 #endif

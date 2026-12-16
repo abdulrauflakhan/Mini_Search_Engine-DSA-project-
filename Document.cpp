@@ -1,55 +1,34 @@
-
 #include <iostream>
-#include <cstring>
 #include "Document.h"
-
 using namespace std;
 
-// Default constructor
-Document::Document() {
+Document::Document()
+{
     id = 0;
-    strcpy(title, "");
-    strcpy(content, "");
+    title = "";
+    content = "";
+    active = false;
 }
 
-// Parameterized constructor
-Document::Document(int documentID, const char documentTitle[],
-                   const char documentContent[]) {
-
-    id = documentID;
-    strcpy(title, documentTitle);
-    strcpy(content, documentContent);
+void Document::set(int newId, const string& newTitle, const string& newContent)
+{
+    id = newId;
+    title = newTitle;
+    content = newContent;
+    active = true;
 }
 
-// Setters
-void Document::setID(int documentID) {
-    id = documentID;
+void Document::clear()
+{
+    id = 0;
+    title = "";
+    content = "";
+    active = false;
 }
 
-void Document::setTitle(const char documentTitle[]) {
-    strcpy(title, documentTitle);
-}
-
-void Document::setContent(const char documentContent[]) {
-    strcpy(content, documentContent);
-}
-
-// Getters
-int Document::getID() {
-    return id;
-}
-
-char* Document::getTitle() {
-    return title;
-}
-
-char* Document::getContent() {
-    return content;
-}
-
-// Display document
-void Document::display() {
-    cout << "\nDocument ID: " << id;
-    cout << "\nTitle: " << title;
-    cout << "\nContent: " << content << endl;
+void Document::display() const
+{
+    cout << "ID      : " << id << endl;
+    cout << "Title   : " << title << endl;
+    cout << "Content : " << content << endl;
 }
